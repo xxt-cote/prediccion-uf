@@ -8,10 +8,10 @@ def cargar_uf():
     print("Cargando archivo Excel...")
     df_raw = pd.read_excel(EXCEL_FILE, header=None)
     df = df_raw.iloc[2:].copy()
-    df.columns = ["periodo", "valor_uf"]
+    df.columns = ["periodo", "uf"]
     
     df["periodo"] = pd.to_datetime(df["periodo"], errors="coerce")
-    df["valor_uf"] = pd.to_numeric(df["valor_uf"], errors="coerce")
+    df["uf"] = pd.to_numeric(df["uf"], errors="coerce")
 
     df = df.dropna()
 
@@ -24,7 +24,7 @@ def cargar_uf():
     conn.execute("""
         CREATE TABLE uf (
             periodo TEXT PRIMARY KEY,
-            valor_uf REAL
+            uf REAL
         )
     """)
 
